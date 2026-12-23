@@ -196,7 +196,7 @@ numpy==2.5.3 ; python_full_version >= '3.12'
     #   pandas
     #   pydeck
     #   streamlit
-openai==3.19.2
+openai==3.76.1
     # via -r requirements.txt
 openinference-instrumentation==0.1.66
     # via openinference-instrumentation-google-genai
@@ -206,7 +206,7 @@ openinference-semantic-conventions==0.1.39
     # via
     #   openinference-instrumentation
     #   openinference-instrumentation-google-genai
-opentelemetry-api==1.45.1
+opentelemetry-api==1.46.2
     # via
     #   -r requirements.txt
     #   langfuse
@@ -218,32 +218,32 @@ opentelemetry-api==1.45.1
     #   opentelemetry-instrumentation-anthropic
     #   opentelemetry-sdk
     #   opentelemetry-semantic-conventions
-opentelemetry-exporter-http-transport==0.66b1
+opentelemetry-exporter-http-transport==0.67b2
     # via opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-common==0.66b1
+opentelemetry-exporter-otlp-common==0.67b2
     # via opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-common==1.45.1
+opentelemetry-exporter-otlp-proto-common==1.46.2
     # via opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-http==1.45.1
+opentelemetry-exporter-otlp-proto-http==1.46.2
     # via langfuse
-opentelemetry-instrumentation==0.66b1
+opentelemetry-instrumentation==0.67b2
     # via
     #   openinference-instrumentation-google-genai
     #   opentelemetry-instrumentation-anthropic
 opentelemetry-instrumentation-anthropic==0.62.4
     # via -r requirements.txt
-opentelemetry-proto==1.45.1
+opentelemetry-proto==1.46.2
     # via
     #   opentelemetry-exporter-otlp-proto-common
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-sdk==1.45.1
+opentelemetry-sdk==1.46.2
     # via
     #   langfuse
     #   openinference-instrumentation
     #   opentelemetry-exporter-otlp-common
     #   opentelemetry-exporter-otlp-proto-http
     #   opentelemetry-semantic-conventions-ai
-opentelemetry-semantic-conventions==0.66b1
+opentelemetry-semantic-conventions==0.67b2
     # via
     #   openinference-instrumentation-google-genai
     #   opentelemetry-instrumentation

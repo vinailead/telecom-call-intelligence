@@ -89,6 +89,11 @@ def main() -> None:
         action="store_true",
         help="Show which files would be merged without writing any output.",
     )
+    parser.add_argument(
+        "--result-path-file",
+        type=Path,
+        help="Write the combined JSON path here only after a successful merge.",
+    )
     args = parser.parse_args()
 
     print("\n" + "═" * 60)
@@ -100,7 +105,7 @@ def main() -> None:
     if not files:
         print(f"\n  ✗ No batch files found matching: outputs/{args.pattern}")
         print("    Run run_pipeline.py or run_batches.py first.")
-        return
+        raise SystemExit(1)
 
     print(f"\n  Found {len(files)} batch file(s):\n")
     for f in files:
@@ -115,9 +120,9 @@ def main() -> None:
 
     if not merged:
         print("\n  ✗ No records found in batch files.")
-        return
+        raise SystemExit(1)
 
-    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S_%f" if args.result_path_file else "%Y%m%d_%H%M%S")
 
     # ── Data quality gate — must run BEFORE aggregation ────────────────
     # merge_outputs.py used to aggregate() every merged record unconditionally,
@@ -166,7 +171,7 @@ def main() -> None:
     if not trusted:
         print("\n  ✗ No records pass both QA and the data quality gate — cannot aggregate KPIs.")
         print("    Run retroactive_dq_audit.py for a detailed per-call breakdown.")
-        return
+        raise SystemExit(1)
 
     # ── Re-run aggregation on the trusted subset ───────────────────────
     print(f"  Aggregating {len(trusted)} trusted records (of {n} merged) …")
@@ -245,6 +250,10 @@ def main() -> None:
     manifest_path = OUTPUT_DIR / f"merge_manifest_{ts}.json"
     with open(manifest_path, "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=2)
+
+    if args.result_path_file is not None:
+        with args.result_path_file.open("x", encoding="utf-8") as receipt:
+            receipt.write(str(combined_path.resolve()))
 
     print(f"\n  ✓ Combined JSON  : {combined_path}")
     print(f"  ✓ Summary JSON   : {summary_path}  ← dashboard updated")

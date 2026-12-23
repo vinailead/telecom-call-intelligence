@@ -712,6 +712,11 @@ def main() -> None:
         default=QA_PASS_THRESHOLD,
         help="Minimum score to count as 'passing' (default: 60)",
     )
+    parser.add_argument(
+        "--require-pass",
+        action="store_true",
+        help="Return a nonzero status after writing a failed QA report.",
+    )
     args = parser.parse_args()
 
     print("\n" + "═" * 60)
@@ -726,7 +731,7 @@ def main() -> None:
     if source is None or not source.exists():
         print("\n  ✗ No results file found.")
         print("    Run run_pipeline.py or merge_outputs.py first.")
-        return
+        raise SystemExit(1)
 
     print(f"\n  Source file   : {source}")
     print(f"  Pass threshold: {args.threshold} / 100")
@@ -736,7 +741,7 @@ def main() -> None:
 
     if not isinstance(results, list) or not results:
         print("\n  ✗ Source file is empty or not a list of records.")
-        return
+        raise SystemExit(1)
 
     print(f"  Records loaded: {len(results)}")
     print("\n  Running audit …")
@@ -790,6 +795,8 @@ def main() -> None:
         json.dump(report, fh, indent=2)
 
     print(f"\n  ✓ QA report written: {report_path}\n")
+    if args.require_pass and verdict != "PASS":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
