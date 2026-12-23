@@ -27,6 +27,7 @@ import argparse
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from dotenv import load_dotenv
 
@@ -53,6 +54,27 @@ def _run_subprocess(cmd: list[str], label: str) -> bool:
         return True
     print(f"\n  ✗ {label} — FAILED (exit {result.returncode})")
     return False
+
+
+def _merge_and_audit() -> None:
+    """Audit exactly this merge and stop the batch command on either failure."""
+    with TemporaryDirectory() as temp_dir:
+        receipt = Path(temp_dir) / "combined-path.txt"
+        if not _run_subprocess(
+            [sys.executable, "merge_outputs.py", "--result-path-file", str(receipt)],
+            "Merge batch outputs → combined dataset",
+        ):
+            raise SystemExit("Merge failed. QA skipped.")
+        if not receipt.is_file():
+            raise SystemExit("Merge did not provide a result path. QA skipped.")
+        combined = Path(receipt.read_text(encoding="utf-8"))
+        if not combined.is_file():
+            raise SystemExit("Merged dataset missing. QA skipped.")
+        if not _run_subprocess(
+            [sys.executable, "qa_audit.py", "--file", str(combined), "--require-pass"],
+            "QA audit — score combined results",
+        ):
+            raise SystemExit("QA failed. Review the audit output.")
 
 
 def main() -> None:
@@ -148,19 +170,7 @@ def main() -> None:
     print("  POST-PROCESSING")
     print(f"{'═' * 60}")
 
-    merge_ok = _run_subprocess(
-        [sys.executable, "merge_outputs.py"],
-        "Merge batch outputs → combined dataset",
-    )
-
-    if merge_ok:
-        _run_subprocess(
-            [sys.executable, "qa_audit.py"],
-            "QA audit — score combined results",
-        )
-    else:
-        print("\n  ⚠ Merge failed. QA audit skipped.")
-        print("    Retry: python merge_outputs.py && python qa_audit.py")
+    _merge_and_audit()
 
     print(f"\n{'█' * 60}")
     print("  PIPELINE ORCHESTRATION COMPLETE")

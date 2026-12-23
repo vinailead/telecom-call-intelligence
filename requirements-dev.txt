@@ -11,11 +11,11 @@ pytest-mock>=3.14.0      # MagicMock fixtures
 ruff>=0.16.9
 
 # Type checking
-mypy>=1.10.0
+mypy>=2.4.1
 
 # Pre-commit hooks
 pre-commit>=4.6.2
 
 # Security floors for transitive dependencies (OSV advisories, 2026-10-24).
 filelock>=4.2.1
-virtualenv>=21.14.9
+virtualenv>=21.15.1
