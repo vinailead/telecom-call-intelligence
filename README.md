@@ -41,6 +41,10 @@ This system is a direct implementation of Anthropic's Agentic AI framework: **ag
 
 ## Live architecture
 
+![Telecom Call Intelligence System Design](docs/diagrams/system-design.svg)
+
+**[Read full X vs. Y architecture trade-offs →](docs/diagrams/SYSTEM_DESIGN.md)** · [Editable Excalidraw source](docs/diagrams/system-design.excalidraw)
+
 ```
 Local CSV (telecom_200k.csv — primary) · HuggingFace stream (fallback, 3.7M turns)
                             │
