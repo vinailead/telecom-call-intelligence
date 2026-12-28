@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" style="background:#ffffff;font-family:'Comic Sans MS','Segoe UI',system-ui,sans-serif;">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+  </marker>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+    <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+  </filter>
+</defs>
+<rect width="1280" height="720" fill="#f8fafc"/>
+<rect x="16" y="12" width="1248" height="696" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="40" y="48" font-size="23" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">Telecom Call Intelligence — Multi-Agent Pipeline (System Design)</text>
+<text x="40" y="72" font-size="13.5" fill="#475569" font-family="system-ui,-apple-system,sans-serif">7-Node LangGraph StateGraph · ReAct Extraction · 3-Pass Insights · In-Loop &amp; Cross-Batch BudgetGuard</text>
+<rect x="38" y="96" width="1204" height="124" rx="12" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="52" y="118" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" font-family="system-ui,-apple-system,sans-serif">INPUT &amp; SECURITY SPINE</text>
+<rect x="38" y="244" width="1204" height="240" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="52" y="266" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" font-family="system-ui,-apple-system,sans-serif">7-NODE LANGGRAPH STATEGRAPH PIPELINE (V4.8)</text>
+<rect x="38" y="506" width="1204" height="136" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="52" y="528" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="#64748b" font-family="system-ui,-apple-system,sans-serif">GOVERNANCE, MEMORY &amp; OUTPUTS</text>
+<line x1="184.0" y1="200.0" x2="136.0" y2="298.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="208.0" y1="354.0" x2="230.0" y2="354.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="382.0" y1="354.0" x2="404.0" y2="354.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="548.0" y1="354.0" x2="570.0" y2="354.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="714.0" y1="354.0" x2="736.0" y2="354.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="898.0" y1="354.0" x2="920.0" y2="354.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="1064.0" y1="354.0" x2="1086.0" y2="354.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="382.0" y1="354.0" x2="818.0" y2="166.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="578.0" y="241.0" width="44.0" height="17" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="600.0" y="253.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569" font-family="system-ui,-apple-system,sans-serif">cost</text>
+<line x1="334.0" y1="580.0" x2="736.0" y2="354.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="512.8" y="448.0" width="44.5" height="17" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="535.0" y="460.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569" font-family="system-ui,-apple-system,sans-serif">top-K</text>
+<line x1="476.0" y1="410.0" x2="501.0" y2="544.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="1086.0" y1="354.0" x2="938.0" y2="580.0" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="64" y="132" width="240" height="68" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2" filter="url(#shadow)"/>
+<text x="184.0" y="161.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">CSV / HF Stream</text>
+<text x="184.0" y="178.5" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">telecom_200k.csv · fallback</text>
+<rect x="350" y="128" width="420" height="76" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2" filter="url(#shadow)"/>
+<text x="560.0" y="153.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">Defence-in-Depth Guards</text>
+<text x="560.0" y="170.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">InputSanitizer · OutputSanitizer · AgentScopeGuard</text>
+<text x="560.0" y="185.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">SecretGuard · RateLimiter</text>
+<rect x="818" y="132" width="398" height="68" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" filter="url(#shadow)"/>
+<text x="1017.0" y="161.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">In-Loop + Cross-Batch BudgetGuard</text>
+<text x="1017.0" y="178.5" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">Global $5.00 Ledger · Cache-Aware Tokens · Caps Child Subprocesses</text>
+<rect x="64" y="298" width="144" height="112" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" filter="url(#shadow)"/>
+<text x="136.0" y="341.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">1. Ingestion</text>
+<text x="136.0" y="358.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">Validate · PII</text>
+<text x="136.0" y="373.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">Audit · Log</text>
+<rect x="230" y="298" width="152" height="112" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" filter="url(#shadow)"/>
+<text x="306.0" y="341.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">2. Extraction</text>
+<text x="306.0" y="358.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">Claude · 70 fields</text>
+<text x="306.0" y="373.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">CoT + ReAct Loop</text>
+<rect x="404" y="298" width="144" height="112" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" filter="url(#shadow)"/>
+<text x="476.0" y="341.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">3. Quality</text>
+<text x="476.0" y="358.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">100-pt QA Score</text>
+<text x="476.0" y="373.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">Dynamic Routing</text>
+<rect x="570" y="298" width="144" height="112" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" filter="url(#shadow)"/>
+<text x="642.0" y="341.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">4. Aggregation</text>
+<text x="642.0" y="358.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">KPIs &amp; Cost</text>
+<text x="642.0" y="373.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">Lever Math</text>
+<rect x="736" y="298" width="162" height="112" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+<text x="817.0" y="341.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">5. Insights</text>
+<text x="817.0" y="358.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">NIM / Claude</text>
+<text x="817.0" y="373.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">3-Pass Deliberate</text>
+<rect x="920" y="298" width="144" height="112" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+<text x="992.0" y="341.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">6. Approval</text>
+<text x="992.0" y="358.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">Optional HITL</text>
+<text x="992.0" y="373.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">Checkpoint Seam</text>
+<rect x="1086" y="298" width="130" height="112" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+<text x="1151.0" y="341.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">7. Export</text>
+<text x="1151.0" y="358.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">CSV · JSON</text>
+<text x="1151.0" y="373.0" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">Audit · Manifest</text>
+<rect x="64" y="544" width="270" height="72" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="199.0" y="575.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">Semantic Run Memory</text>
+<text x="199.0" y="592.5" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">Embeddings + Cosine Top-K History</text>
+<rect x="366" y="544" width="270" height="72" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="501.0" y="575.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">DecisionLogger + LangSmith</text>
+<text x="501.0" y="592.5" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">Trace Every Route, Gap-Fill &amp; Cost</text>
+<rect x="668" y="544" width="270" height="72" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" filter="url(#shadow)"/>
+<text x="803.0" y="575.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">Streamlit + FastAPI Demo</text>
+<text x="803.0" y="592.5" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">render.yaml DEMO_MOCK_ONLY=1</text>
+<rect x="970" y="544" width="246" height="72" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+<text x="1093.0" y="575.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" font-family="system-ui,-apple-system,sans-serif">Docker + CI Gates</text>
+<text x="1093.0" y="592.5" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,-apple-system,sans-serif">Non-root Dockerfile · Semgrep · ruff</text>
+<text x="40" y="696" font-size="11" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif">Editable source: system-design.excalidraw (open in excalidraw.com or VS Code Excalidraw extension)</text>
+</svg>
