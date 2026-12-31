@@ -46,11 +46,18 @@ uvicorn[standard]>=0.30.0
 python-dotenv>=1.0.0
 tqdm>=4.70.1
 
-# Security floors for transitive dependencies (OSV advisories, 2026-10-24).
+# Security floors for transitive dependencies (OSV advisories, 2026-10-24 / 2026-12-31).
 # certifi: compromised emSign intermediate CAs (GHSA-6q48-6c7w-9gw2)
 # pillow (via streamlit): heap overflows / RCE (fixed in 13.0.0)
+# filelock: CVE-2026-144333..144405 (fixed in 4.3.0)
+# langgraph-sdk: CVE-2026-118667 (fixed in 0.4.6)
+# pyasn1: CVE-2026-119194..119197 (fixed in 0.6.5)
+# orjson: PYSEC-2026-4403..4406 (bumped to 3.13.0)
 certifi>=2026.10.19
 pillow>=13.0.0
 aiohttp>=3.14.4
-filelock>=4.2.1
+filelock>=4.3.0
+langgraph-sdk>=0.4.6
+pyasn1>=0.6.5
+orjson>=3.13.0
 opentelemetry-api>=1.45.2

@@ -10,7 +10,7 @@ coverage==7.16.1
     # via pytest-cov
 distlib==0.4.3
     # via virtualenv
-filelock==4.2.4
+filelock==4.7.0
     # via
     #   -r requirements-dev.txt
     #   python-discovery

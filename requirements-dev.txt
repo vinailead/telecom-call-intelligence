@@ -16,6 +16,7 @@ mypy>=2.4.1
 # Pre-commit hooks
 pre-commit>=4.6.2
 
-# Security floors for transitive dependencies (OSV advisories, 2026-10-24).
-filelock>=4.2.1
+# Security floors for transitive dependencies (OSV advisories, 2026-10-24 / 2026-12-31).
+# filelock: CVE-2026-144333..144405 (fixed in 4.3.0)
+filelock>=4.3.0
 virtualenv>=21.15.1
