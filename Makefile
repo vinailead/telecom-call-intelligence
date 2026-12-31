@@ -4,7 +4,7 @@
 # All targets assume the project virtualenv is activated (.venv/).
 
 .PHONY: help install install-dev lock lock-check test test-fast test-cov lint format \
-        type-check check run run-batches dashboard demo clean clean-outputs \
+        type-check check run run-batches dashboard demo record-demo clean clean-outputs \
         eval-golden build-golden-set
 
 PYTHON   := .venv/bin/python
@@ -34,6 +34,7 @@ help:
 	@echo "  run-batches     Run 5×20 = 100 calls (full production run)"
 	@echo "  dashboard       Start the Streamlit analytics dashboard"
 	@echo "  demo            Start the live demo app (localhost:8001)"
+	@echo "  record-demo     Record automated Playwright walkthrough video + chapters"
 	@echo "  clean           Remove __pycache__, .pyc, pytest cache"
 	@echo "  eval-golden     Run the golden-set extraction-accuracy eval (~\$$0.11, real API calls)"
 	@echo "  build-golden-set  Rebuild evals/golden_set.json (SOURCE=<path>)"
@@ -119,6 +120,9 @@ dashboard:
 demo:            ## Live demo app — open http://localhost:8001
 	@echo "  Open http://localhost:8001 in your browser"
 	.venv/bin/uvicorn demo.app:app --host 0.0.0.0 --port 8001 --reload
+
+record-demo:     ## Automated Playwright screen recording -> showcase_bundle/
+	$(PYTHON) scripts/record_demo.py
 
 # ── Cleanup ────────────────────────────────────────────────────────────
 

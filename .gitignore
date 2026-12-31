@@ -58,3 +58,7 @@ Thumbs.db
 
 # ── Git worktrees (superpowers:using-git-worktrees) ────────────────────
 .worktrees/
+
+# ── Automated demo recording outputs ─────────────────────────────────
+showcase_bundle/
+showcase_raw/
