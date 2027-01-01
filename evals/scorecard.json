@@ -1,0 +1,18 @@
+{
+  "benchmark": "telecom_call_intelligence",
+  "task_unit": "call",
+  "generated_at": "2026-08-09",
+  "golden_set_accuracy_pct": 87.62,
+  "runs": [
+    {
+      "model": "claude-haiku-4-5-20251001",
+      "provider": "Anthropic (Claude)",
+      "api_available": true,
+      "intelligence_score": 79.3,
+      "time_per_task_s": null,
+      "cost_per_task_usd": 0.013747,
+      "n_tasks": 172,
+      "notes": "DQ pass rate from outputs/summary.json (172/217 trusted). Golden-set extraction accuracy: 87.62% (n=15)."
+    }
+  ]
+}

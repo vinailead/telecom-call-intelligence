@@ -8,6 +8,7 @@ Run:  streamlit run dashboard/app.py
 
 import html
 import json
+import re
 import time
 from pathlib import Path
 
@@ -2668,9 +2669,10 @@ def main():
                     st.info("Not recorded in this run. Add `evals/scorecard.json` to compare.")
                     continue
                 _ordered = sorted(_valid, key=lambda r: float(r[_field]), reverse=_desc)
+                _labels = [re.sub(r"-\d{8}$", "", str(r.get("model", "—")))[:24] for r in _ordered]
                 _fig = go.Figure(
                     go.Bar(
-                        x=[str(r.get("model", "—"))[:18] for r in _ordered],
+                        x=_labels,
                         y=[float(r[_field]) for r in _ordered],
                         text=[_fmt.format(float(r[_field])) for r in _ordered],
                         textposition="auto",
