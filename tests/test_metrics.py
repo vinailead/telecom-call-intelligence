@@ -56,6 +56,47 @@ class TestSummarizeManifest:
         assert health.n_requested == 0
         assert health.insights_source == "unknown"
         assert health.total_cost_usd == 0.0
+        assert health.cost_per_task_usd == 0.0
+        assert health.avg_time_per_task_s is None
+
+    def test_computes_exact_per_task_cost_and_time(self):
+        health = metrics.summarize_manifest(
+            _manifest(
+                n_analyzed=3,
+                runtime_seconds=25.5,
+                token_usage={"total_cost_usd": 0.1},
+            )
+        )
+        assert health.cost_per_task_usd == 0.033333
+        assert health.avg_time_per_task_s == 8.5
+
+    def test_prefers_explicit_avg_time_per_task_s(self):
+        health = metrics.summarize_manifest(
+            _manifest(avg_time_per_task_s=4.25, runtime_seconds=999.0)
+        )
+        assert health.avg_time_per_task_s == 4.25
+
+    def test_build_scorecard_emits_canonical_triad_schema(self):
+        sc = metrics.build_scorecard(
+            _manifest(
+                model="claude-haiku-4-5",
+                provider="Anthropic",
+                n_analyzed=100,
+                runtime_seconds=860.0,
+                token_usage={"total_cost_usd": 1.3747},
+            )
+        )
+        assert sc["benchmark"] == "telecom_call_intelligence"
+        assert sc["task_unit"] == "call"
+        assert sc["generated_at"] == "2026-10-03"
+        run = sc["runs"][0]
+        assert run["model"] == "claude-haiku-4-5"
+        assert run["provider"] == "Anthropic"
+        assert run["api_available"] is True
+        assert run["intelligence_score"] == 98.0
+        assert run["time_per_task_s"] == 8.6
+        assert run["cost_per_task_usd"] == 0.013747
+        assert run["n_tasks"] == 100
 
 
 class TestLatestManifest:

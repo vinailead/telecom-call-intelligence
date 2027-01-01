@@ -2612,6 +2612,82 @@ def main():
                 unsafe_allow_html=True,
             )
 
+        # ── 3-Axis Pareto Scorecard (Intelligence · Time/Task · Cost/Task) ──
+        _sec("Model Efficiency Scorecard — Intelligence · Time · Cost")
+        _sc_path = Path(__file__).resolve().parent.parent / "evals" / "scorecard.json"
+        _sc_runs: list[dict] = []
+        if _sc_path.exists():
+            try:
+                _sc_data = json.loads(_sc_path.read_text(encoding="utf-8"))
+                _sc_runs = list(_sc_data.get("runs") or [])
+            except (OSError, json.JSONDecodeError):
+                _sc_runs = []
+
+        if not _sc_runs:
+            _qa_sum = data.get("qa_summary", {})
+            _sc_runs = [
+                {
+                    "model": str(meta.get("model", "Current Run")),
+                    "provider": str(meta.get("inference_provider", "")),
+                    "api_available": True,
+                    "intelligence_score": _qa_sum.get("data_quality_pass_rate_pct")
+                    if isinstance(_qa_sum, dict)
+                    else None,
+                    "time_per_task_s": None,
+                    "cost_per_task_usd": avg_cost_call,
+                    "n_tasks": calls_w_usage,
+                }
+            ]
+
+        _t1, _t2, _t3 = st.columns(3)
+        _panels = [
+            (_t1, "Intelligence", "intelligence_score", "#7C3AED", True, "DQ Pass %", "{:.1f}%"),
+            (
+                _t2,
+                "Time per Task",
+                "time_per_task_s",
+                "#EAB308",
+                False,
+                "Seconds / call",
+                "{:.1f}s",
+            ),
+            (_t3, "Cost per Task", "cost_per_task_usd", "#EA580C", False, "USD / call", "${:.4f}"),
+        ]
+        for _col, _title, _field, _color, _desc, _axis_lbl, _fmt in _panels:
+            with _col:
+                _valid = [r for r in _sc_runs if r.get(_field) is not None]
+                _dir = "Higher is better" if _desc else "Lower is better"
+                st.markdown(
+                    f'<div style="font-size:0.86rem;font-weight:800;color:#0F172A;margin-bottom:2px;">'
+                    f'<span style="display:inline-block;width:9px;height:9px;border-radius:2px;'
+                    f'background:{_color};margin-right:6px;"></span>{html.escape(_title)}</div>'
+                    f'<div style="font-size:0.7rem;color:#64748B;margin-bottom:8px;">{_axis_lbl} · {_dir}</div>',
+                    unsafe_allow_html=True,
+                )
+                if not _valid:
+                    st.info("Not recorded in this run. Add `evals/scorecard.json` to compare.")
+                    continue
+                _ordered = sorted(_valid, key=lambda r: float(r[_field]), reverse=_desc)
+                _fig = go.Figure(
+                    go.Bar(
+                        x=[str(r.get("model", "—"))[:18] for r in _ordered],
+                        y=[float(r[_field]) for r in _ordered],
+                        text=[_fmt.format(float(r[_field])) for r in _ordered],
+                        textposition="auto",
+                        marker_color=_color,
+                    )
+                )
+                _fig.update_layout(
+                    height=220,
+                    margin=dict(l=8, r=8, t=12, b=36),
+                    paper_bgcolor="#FFFFFF",
+                    plot_bgcolor="#FFFFFF",
+                    xaxis=dict(showgrid=False, tickfont=dict(size=10)),
+                    yaxis=dict(showgrid=True, gridcolor="#F1F5F9", tickfont=dict(size=10)),
+                    showlegend=False,
+                )
+                st.plotly_chart(_fig, width="stretch", key=f"triad_{_field}")
+
         # ── Data quality gate — verification funnel ────────────────
         qa_summary = data.get("qa_summary", {})
         if qa_summary:
